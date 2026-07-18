@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Primera Página Profesional con CSS</title>
+    <!-- Vinculación con el archivo de estilos externos -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Encabezado de la página -->
+    <header>
+         <img src="image/logo1.png" alt="Logo de la tienda" class="header-logo">
+        <h1>Mi Tienda Básica</h1>
+    </header>
+
+    <!-- Contenedor principal que limita el ancho en pantallas grandes -->
+    <main class="contenedor">
+        
+        <!-- Sección de Productos (Estructurada para CSS Grid) -->
+        <section class="productos">
+            <h2>Nuestros Productos</h2>
+            
+            <div class="lista-productos">
+                
+                <!-- Tarjeta 1: Usa la clase común y el ID único -->
+                <div class="producto-tarjeta destacado" id="producto-estrella">
+                    <h3>Producto Especial ✨</h3>
+                    <p>Este es nuestro producto estrella con un descuento único por tiempo limitado.</p>
+                </div>
+                
+                <!-- Tarjeta 2: Solo usa la clase común -->
+                <div class="producto-tarjeta destacado">
+                    <h3>Producto Regular</h3>
+                    <p>Descripción corta del producto. Alta calidad y garantía directa de fábrica.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Sección de Contacto (Estructurada para Flexbox) -->
+        <section class="contacto">
+            <h2 class="contactenos-ejemplo">Contáctenos</h2>
+            <form>
+                <div class="grupo-formulario">
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required>
+                </div>
+                
+                <div class="grupo-formulario">
+                    <label for="telefono">Teléfono de contacto:</label>
+                    <input type="tel" id="telefono" placeholder="Ej. +57 300 000 0000">
+                </div>
+                
+                <div class="grupo-formulario">
+                    <label for="correo">Correo electrónico:</label>
+                    <input type="email" id="correo" placeholder="Ej. correo@ejemplo.com" required>
+                </div>
+                
+                <button type="submit">Enviar Mensaje</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2026 Mi Tienda Básica. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+/* ==========================================
+   1. IDENTIDAD DE MARCA Y FUENTES
+   ========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --color-primario: #4f46e5;   /* Morado moderno moderno */
+    --color-secundario: #06b6d4;  /* Cian para acentos */
+    --color-oscuro: #0f172a;      /* Gris casi negro profesional */
+    --color-fondo: #f8fafc;       /* Fondo limpio */
+    --fuente-principal: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-oscuro);
+}
+
+/* ==========================================
+   2. LAYOUT RESPONSIVO (Grid y Flexbox)
+   ========================================== */
+
+/* Contenedor Principal */
+.contenedor {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Encabezado con Flexbox */
+header {
+    background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* ==========================================
+   ALINEACIÓN DE IMAGEN AL LADO DEL TÍTULO
+   ========================================== */
+
+/* Centra el contenedor y alinea la imagen con el texto en la misma fila */
+.header-contenido {
+    display: flex;
+    align-items: center;     /* Alineación vertical perfecta */
+    justify-content: center; /* Centra todo el bloque en la pantalla */
+    gap: 15px;               /* Espacio de separación entre la imagen y el texto */
+}
+
+/* Controla el tamaño de la imagen para que no rompa el diseño */
+.header-logo {
+    width: 45px;             /* Ancho de la imagen */
+    height: 45px;            /* Alto de la imagen */
+    object-fit: contain;     /* Evita que la imagen se deforme o se estire */
+}
+
+/* Ajuste opcional para eliminar márgenes del título que puedan mover la alineación */
+header h1 {
+    margin: 0;
+}
+
+/* PRODUCTOS CON CSS GRID (Se adapta solo al tamaño de pantalla) */
+.lista-productos {
+    display: grid;
+    /* Crea columnas de mínimo 280px. Si no caben, se bajan solas (Responsivo sin Media Queries) */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.producto-tarjeta {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.producto-tarjeta:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* CONTACTO Y FORMULARIO CON FLEXBOX */
+.contacto {
+    margin-top: 50px;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Forzamos a que los elementos del formulario vayan en vertical ordenadamente */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.grupo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.destacado {
+    border: 2px solid #3498db; /* Borde azul para ambos */
+    background-color: #ffffff;
+}
+
+/* ID: Se aplica SOLO al producto único (Gana en prioridad) */
+#producto-estrella {
+    background-color: #fff9db; /* Fondo ligeramente amarillo */
+    border-color: #f1c40f;     /* Borde dorado */
+    transform: scale(1.03);    /* Lo hace un poquito más grande */
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: var(--fuente-principal);
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--color-primario);
+}
+
+button {
+    background-color: var(--color-primario);
+    color: white;
+    font-family: var(--fuente-principal);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+    align-self: flex-start; /* El botón solo mide lo que mide su texto, no el 100% */
+}
+
+button:hover {
+    background-color: #4338ca;
+}
+
+footer {
+    background-color: var(--color-oscuro);
+    color: #94a3b8;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 60px;
+    font-size: 0.9rem;
+}
+
+.contactenos-ejemplo{
+    color: #ec068c;
+}
+
+
+/* ==========================================
+   MEDIA QUERY: Estilos exclusivos para Celulares
+   ========================================== */
+@media (max-width: 600px) {
+    
+    /* El título es muy grande para un celular, aquí lo achicamos */
+    header h1 {
+        font-size: 6.8rem; 
+    }
+
+    /* Le damos más espacio interno a las secciones porque las pantallas son pequeñas */
+    .contacto {
+        padding: 20px;
+    }
+
+    /* Opcional: Cambiamos el color de fondo en móviles para demostrar el cambio */
+    body {
+        background-color: #e2e8f0; 
+    }
+
+    .contactenos-ejemplo{
+        color: #000000;
+        text-align:center
+    }
+}
